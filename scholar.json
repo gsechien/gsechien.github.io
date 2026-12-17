@@ -1,0 +1,20 @@
+{
+  "source": "Google Scholar",
+  "profile": "https://scholar.google.com/citations?user=eeRyk9UAAAAJ&hl=en",
+  "updated": "2026-12-17",
+  "citations": {
+    "all": 1740,
+    "since": 1245,
+    "since_year": 2021
+  },
+  "h_index": {
+    "all": 22,
+    "since": 17,
+    "since_year": 2021
+  },
+  "i10_index": {
+    "all": 34,
+    "since": 29,
+    "since_year": 2021
+  }
+}

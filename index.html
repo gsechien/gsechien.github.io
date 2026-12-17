@@ -103,13 +103,28 @@ h2 { font-size: 13px; letter-spacing: 0.09em; color: var(--ink); }
 
 /* Photo on the left of the bio */
 .spot { float: left; margin: 0 28px 16px 0; }
-.body p:first-of-type { font-size: 19.5px; line-height: 1.45; }
+.lead-row { display: flex; gap: 28px; align-items: stretch; margin-bottom: 18px; }
+.lead-row p { flex: 1 1 auto; min-width: 0; margin: 0; font-size: 19.5px; line-height: 1.45; }
+.spot-wrap { flex: 0 0 30%; position: relative; border-radius: 6px; overflow: hidden; background: var(--placeholder); }
+.spot-wrap .spot { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; float: none; aspect-ratio: auto; border-radius: 0; object-fit: cover; object-position: 50% 15%; }
+@media (max-width: 1000px) {
+  .lead-row { display: block; }
+  .lead-row::after { content: ""; display: block; clear: both; }
+  .spot-wrap { float: left; width: 34%; aspect-ratio: 1 / 1; margin: 4px 20px 10px 0; }
+}
 .body p:first-of-type::first-letter { float: none; font-size: inherit; font-weight: inherit; line-height: inherit; padding: 0; }
 
 .themes-head { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; margin-bottom: 10px; }
 .themes-head h2 { margin: 0; }
 .sec-head { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; margin-bottom: 20px; }
 .sec-head h2 { margin: 0; }
+/* Google Scholar metrics (filled from scholar.json; hidden until the first weekly update) */
+.scholar { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 2px 12px; padding: 12px 0; margin: 0 0 14px;
+  border-top: 1px solid var(--hairline); border-bottom: 1px solid var(--hairline); flex-shrink: 0; }
+.scholar[hidden] { display: none; }
+.sch-stat b { display: block; font-family: var(--sans); font-size: 19px; font-weight: 700; line-height: 1.25; color: var(--ink); font-variant-numeric: tabular-nums; }
+.sch-stat span { font-family: var(--sans); font-size: 11.5px; color: var(--muted); }
+.sch-note { grid-column: 1 / -1; margin: 6px 0 0; font-family: var(--sans); font-size: 11.5px; color: var(--muted); }
 .grant-note { font-size: 14px; line-height: 1.45; color: var(--muted); margin: 18px 0 0; }
 .hint { font-family: var(--sans); font-size: 12.5px; color: var(--muted); }
 .theme-list { display: flex; flex-direction: column; }
@@ -199,9 +214,11 @@ h2 { font-size: 13px; letter-spacing: 0.09em; color: var(--ink); }
   </header>
 
   <div class="left">
-    <img class="spot" src="https://gsechien.github.io/images/g1.jpg" alt="Shih-Yi Chien">
     <div class="body">
-      <p>I study how people supervise, trust, and collaborate with robots and AI agents. Using system logs, surveys, interviews, physiological measures such as EEG and eye tracking, and machine learning, I design trustworthy human–robot systems and multi-human multi-agent teams. My current work spans social and healthcare robots, explainable AI across cultures, and human-centered AI for health, aging, and sustainability.</p>
+      <div class="lead-row">
+        <div class="spot-wrap"><img class="spot" src="https://gsechien.github.io/images/g1.jpg" alt="Shih-Yi Chien"></div>
+        <p>I study how people interact with emerging technologies, including social robots, AI agents, and immersive applications, across diverse tasks and cultural contexts. <br>I combine multimodal data with computational methods to design trustworthy human-AI systems and multi-human multi-agent teams. My current work spans human-centered AI for health, aging, and sustainability, with a focus on social and healthcare robotics and explainable AI across diverse cultures and populations.</p>
+      </div>
       <p>I direct the Human-Automation Interaction Lab at NCCU. In 2026–27, I am a Fulbright Senior Research Scholar at the University of Pittsburgh, hosted by Dr. Daqing He, studying how LLM-driven explainable AI shapes human-in-the-loop decisions. I received my Ph.D. in Information Science from Pittsburgh, advised by Dr. Michael Lewis (University of Pittsburgh) and Dr. Katia Sycara (Carnegie Mellon University).</p>
       <p>My research has been supported by Taiwan's National Science and Technology Council, the Ministry of Education, government agencies, and industry partners. I welcome collaborations and inquiries from prospective students.</p>
     </div>
@@ -342,6 +359,12 @@ h2 { font-size: 13px; letter-spacing: 0.09em; color: var(--ink); }
     <div class="pub-header">
       <h2 id="pub-title"><i class="tdot" style="--c:currentColor"></i>Recent publications</h2>
       <a class="more-link" href="https://scholar.google.com.tw/citations?user=eeRyk9UAAAAJ&amp;hl=en">Google Scholar →</a>
+    </div>
+    <div class="scholar" id="scholar" hidden>
+      <div class="sch-stat"><b data-k="citations">–</b><span>Citations</span></div>
+      <div class="sch-stat"><b data-k="h_index">–</b><span>h-index</span></div>
+      <div class="sch-stat"><b data-k="i10_index">–</b><span>i10-index</span></div>
+      <p class="sch-note">From Google Scholar, checked <time id="sch-date"></time></p>
     </div>
     <p class="filter-note" id="filter-note"></p>
     <div class="pub-list" id="pub-list" aria-live="polite"></div>
@@ -498,7 +521,7 @@ function setTheme(id) {
     noteEl.innerHTML = `${t.name}: ${j} journal and ${items.length - j} conference papers.<button type="button">Back to recent</button>`;
   } else {
     titleEl.innerHTML = '<i class="tdot" style="--c:currentColor"></i>Recent publications';
-    noteEl.textContent = `${items.length} papers since ${RECENT_FROM}. Select a research theme for its full list.`;
+    noteEl.textContent = 'Select a research theme for its full list.';
   }
   listEl.innerHTML = items.map(rowHTML).join('');
   listEl.scrollTop = 0;
@@ -519,6 +542,20 @@ document.querySelector('.now-news').addEventListener('click', e => {
   row.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'nearest' });
   row.classList.add('flash'); setTimeout(() => row.classList.remove('flash'), 1200);
 });
+
+/* Google Scholar metrics: scholar.json is refreshed weekly by .github/workflows/update-scholar.yml */
+fetch('scholar.json', { cache: 'no-cache' }).then(r => r.ok ? r.json() : null).then(d => {
+  if (!d || !d.citations || !d.updated) return;
+  const box = document.getElementById('scholar'), fmt = n => Number(n).toLocaleString('en-US');
+  box.querySelectorAll('[data-k]').forEach(b => {
+    const m = d[b.dataset.k]; if (!m) return;
+    b.textContent = fmt(m.all);
+    if (m.since_year) b.parentElement.title = `${fmt(m.all)} all time; ${fmt(m.since)} since ${m.since_year}`;
+  });
+  const [y, mo, da] = d.updated.split('-');
+  const t = document.getElementById('sch-date'); t.textContent = `${mo}/${da}/${y}`; t.dateTime = d.updated;
+  box.hidden = false;
+}).catch(() => {});
 
 /* Open a theme from the address, e.g. index.html#SHR */
 const fromHash = () => { const h = decodeURIComponent(location.hash.slice(1)).toUpperCase(); if (TH[h]) setTheme(h); };
