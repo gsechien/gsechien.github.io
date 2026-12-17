@@ -84,6 +84,10 @@ footer a { color: var(--muted); }
 .lead-text { padding-bottom: 1px; }
 .name-row { display: flex; align-items: center; gap: 14px; margin-bottom: 8px; }
 .name-row .name-line { margin: 0; }
+/* Section headings: a little larger and darker than the column labels beneath them */
+h2 { font-size: 13px; letter-spacing: 0.09em; color: var(--ink); }
+/* Details sit on their own line under each name in the left-column lists */
+.left .advisee-list .detail { display: block; margin-top: 2px; }
 .nw { white-space: nowrap; }
 .byline { font-size: 15px; letter-spacing: 0; }
 .lab-logo { flex: none; display: block; width: 68px; height: 68px; border-radius: 50%; transition: transform 0.15s; }
@@ -104,26 +108,29 @@ footer a { color: var(--muted); }
 
 .themes-head { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; margin-bottom: 10px; }
 .themes-head h2 { margin: 0; }
+.sec-head { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; margin-bottom: 20px; }
+.sec-head h2 { margin: 0; }
+.grant-note { font-size: 14px; line-height: 1.45; color: var(--muted); margin: 18px 0 0; }
 .hint { font-family: var(--sans); font-size: 12.5px; color: var(--muted); }
 .theme-list { display: flex; flex-direction: column; }
 .theme {
   appearance: none; border: 0; background: transparent; text-align: left; cursor: pointer;
-  display: grid; grid-template-columns: 10px minmax(0, 1fr) 152px 70px; align-items: center; column-gap: 16px;
-  padding: 11px 12px; margin: 0 0 0 -12px; border-radius: 6px; font-size: 14.5px; line-height: 1.35;
+  display: grid; grid-template-columns: 10px minmax(0, 1fr) 124px 62px; align-items: center; column-gap: 16px;
+  padding: 11px 12px; margin: 0 0 0 -12px; border-radius: 6px; font-size: 16px; line-height: 1.35;
 }
 .theme:hover, .theme[aria-pressed="true"] { background: var(--placeholder); }
 .theme .dot { width: 10px; height: 10px; border-radius: 50%; background: var(--c); }
 .theme .t-name { display: block; color: var(--ink); }
-.theme .t-abbr { font-family: var(--sans); font-size: 11px; font-weight: 700; letter-spacing: 0.04em; color: var(--c); margin-right: 8px; }
+.theme .t-abbr { font-family: var(--sans); font-size: 12px; font-weight: 700; letter-spacing: 0.04em; color: var(--c); margin-right: 8px; }
 .theme[aria-pressed="true"] .t-name { font-weight: 700; }
-.theme .t-detail { display: block; color: var(--muted); font-size: 12.5px; margin-top: 2px; }
-.spark { width: 152px; height: 22px; display: block; overflow: visible; }
+.theme .t-detail { display: block; color: var(--muted); font-size: 13.5px; margin-top: 2px; }
+.spark { width: 124px; height: 22px; display: block; overflow: visible; }
 .spark rect { fill: var(--c); }
 .spark .base { stroke: var(--hairline); }
 .theme .t-count { font-family: var(--sans); font-size: 12.5px; color: var(--muted); text-align: right; font-variant-numeric: tabular-nums; }
 .theme-list.filtered .theme[aria-pressed="false"] { opacity: 0.5; }
 .theme-list.filtered .theme[aria-pressed="false"]:hover { opacity: 1; }
-.axis { display: grid; grid-template-columns: 10px minmax(0, 1fr) 152px 70px; column-gap: 16px; padding-right: 12px; font-family: var(--sans); font-size: 11px; color: var(--muted); margin-top: 4px; }
+.axis { display: grid; grid-template-columns: 10px minmax(0, 1fr) 124px 62px; column-gap: 16px; padding-right: 12px; font-family: var(--sans); font-size: 11px; color: var(--muted); margin-top: 4px; }
 .axis .ax { grid-column: 3; position: relative; height: 14px; }
 .axis .ax span { position: absolute; top: 0; white-space: nowrap; }
 
@@ -235,6 +242,90 @@ footer a { color: var(--muted); }
         </div>
       </div>
     </div>
+    <hr class="rule">
+
+    <div class="sec-head">
+      <h2>Grants</h2>
+      <span class="hint">16 funded projects, 13 as PI, about US$807K in total</span>
+    </div>
+    <div class="people-cols">
+      <div class="people-col">
+        <h3>Research</h3>
+        <div class="advisee-list">
+          <div>From brainwaves to behavior: leveraging EEG and machine learning to uncover cognitive processes of user engagement in human–AI interaction <span class="detail">PI, National Science and Technology Council, <span class="nw">2025–2028</span></span></div>
+          <div>AI-infused personalized sustainability technologies to engage environmental sustainability practices <span class="detail">Co-PI with Santa Clara University, Ministry of Education, <span class="nw">2025–2026</span></span></div>
+          <div>The use of social humanoid robots for supporting older adults with mild cognitive impairment <span class="detail">PI, National Science and Technology Council, <span class="nw">2022–2025</span></span></div>
+          <div>Human–humanoid robot interaction in healthcare <span class="detail">PI, National Science and Technology Council, <span class="nw">2020–2022</span></span></div>
+          <div>The impact of cultural dynamics on human–humanoid robot collaboration <span class="detail">PI, National Science and Technology Council, <span class="nw">2018–2020</span></span></div>
+        </div>
+      </div>
+      <div class="people-col">
+        <h3>Industry and government</h3>
+        <div class="advisee-list">
+          <div>User-centric insurance digital experience and customized information collection system <span class="detail">PI, Cathay Life Insurance, <span class="nw">2022–2027</span></span></div>
+          <div>Customer portal service experience <span class="detail">PI, TransGlobe Life Insurance, <span class="nw">2025–2026</span></span></div>
+          <div>User experience in online travel insurance purchases <span class="detail">PI, Tokio Marine Newa Insurance, 2024</span></div>
+          <div>Real estate services: digital transformation and value reconstruction <span class="detail">PI, Land Administration Department, New Taipei City Government, 2023</span></div>
+        </div>
+      </div>
+    </div>
+    <p class="grant-note">Plus seven teaching-innovation grants from the Ministry of Education (2020–2028), including two University Social Responsibility projects.</p>
+
+    <hr class="rule">
+
+    <h2>Honors and awards</h2>
+    <div class="people-cols">
+      <div class="people-col">
+        <h3>Research</h3>
+        <div class="advisee-list">
+          <div>Fulbright Senior Research Grant <span class="detail">University of Pittsburgh, <span class="nw">2026–27</span></span></div>
+          <div>Best Paper <span class="detail">HCI International, 2014</span></div>
+          <div>Honorable Mention <span class="detail">IEEE Systems, Man, and Cybernetics, 2012</span></div>
+        </div>
+      </div>
+      <div class="people-col">
+        <h3>Student thesis awards, as advisor</h3>
+        <div class="advisee-list">
+          <div>Honorable Mention, Fubon Life Thesis Award <span class="detail">LLM chatbot anthropomorphism in online insurance, 2026</span></div>
+          <div>Honorable Mention, TSC Thesis Award <span class="detail">AI versus crowd-based e-commerce recommendations, 2024</span></div>
+          <div>Honorable Mention, Fubon Life Thesis Award <span class="detail">Human-in-the-loop and explainable recommendation systems, 2024</span></div>
+          <div>Best Thesis, Fubon Life Thesis Award <span class="detail">XFlag: explainable fake news detection, 2022</span></div>
+        </div>
+      </div>
+    </div>
+
+    <hr class="rule">
+
+    <div class="sec-head">
+      <h2>Invited talks</h2>
+      <span class="hint">13 international talks, of 32 invited talks since 2022</span>
+    </div>
+    <div class="people-cols">
+      <div class="people-col">
+        <h3>2025–2026</h3>
+        <div class="advisee-list">
+          <div>Human–AI interaction in social robots and immersive environments <span class="detail">University of Pittsburgh, USA, <span class="nw">Dec 2026</span></span></div>
+          <div>Understanding UX through behavior design and physiological measures <span class="detail">University of Pittsburgh, USA, <span class="nw">Nov 2026</span></span></div>
+          <div>Behavioral designs and eye tracking in HCI <span class="detail">Santa Clara University, USA, <span class="nw">Oct 2026</span></span></div>
+          <div>When humans meet AI: exploring social robots and immersive experiences <span class="detail">Santa Clara University, USA, <span class="nw">Oct 2026</span></span></div>
+          <div>From control to connection: rethinking human–robot interaction <span class="detail">Ontario Tech University, Canada, <span class="nw">Sep 2026</span></span></div>
+          <div>Human–robot interaction <span class="detail">Ontario Tech University, Canada, <span class="nw">Jun 2026</span></span></div>
+          <div>Introduction to human–robot collaboration <span class="detail">Handong Global University, South Korea, <span class="nw">Feb 2026</span></span></div>
+          <div>Human–robot interaction <span class="detail">Handong Global University, South Korea, <span class="nw">Sep 2025</span></span></div>
+        </div>
+      </div>
+      <div class="people-col">
+        <h3>2022–2024</h3>
+        <div class="advisee-list">
+          <div>Human–robot collaboration <span class="detail">University of Birmingham, UK, <span class="nw">Aug 2024</span></span></div>
+          <div>Social humanoid robots in healthcare <span class="detail">University of Manchester, UK, <span class="nw">Aug 2024</span></span></div>
+          <div>HRI: USAR and robot dogs <span class="detail">Liverpool John Moores University, UK, <span class="nw">Jul 2024</span></span></div>
+          <div>Social robots <span class="detail">Ontario Tech University, Canada, <span class="nw">Mar 2023</span></span></div>
+          <div>Human–robot interaction <span class="detail">Ontario Tech University, Canada, <span class="nw">Mar 2022</span></span></div>
+        </div>
+      </div>
+    </div>
+
     <p class="more-link"><a href="https://gsechien.github.io/ShihYiChien_cv.pdf">Full CV with funding, awards, teaching, and service →</a></p>
   </div>
 
