@@ -143,8 +143,8 @@ h2 { font-size: 13px; letter-spacing: 0.09em; color: var(--ink); }
 .spark rect { fill: var(--c); }
 .spark .base { stroke: var(--hairline); }
 .theme .t-count { font-family: var(--sans); font-size: 12.5px; color: var(--muted); text-align: right; font-variant-numeric: tabular-nums; }
-.theme-list.filtered .theme[aria-pressed="false"] { opacity: 0.5; }
-.theme-list.filtered .theme[aria-pressed="false"]:hover { opacity: 1; }
+.theme-list.filtered .theme:not(.in-view) { opacity: 0.5; }
+.theme-list.filtered .theme:not(.in-view):hover { opacity: 1; }
 .axis { display: grid; grid-template-columns: 10px minmax(0, 1fr) 124px 62px; column-gap: 16px; padding-right: 12px; font-family: var(--sans); font-size: 11px; color: var(--muted); margin-top: 4px; }
 .axis .ax { grid-column: 3; position: relative; height: 14px; }
 .axis .ax span { position: absolute; top: 0; white-space: nowrap; }
@@ -245,7 +245,7 @@ h2 { font-size: 13px; letter-spacing: 0.09em; color: var(--ink); }
           <div>National Chengchi University <span class="detail">Assistant Professor, <span class="nw">2018–2023</span></span></div>
           <div>National Sun Yat-sen University <span class="detail">Assistant Professor, <span class="nw">2017–2018</span></span></div>
           <div>University of Pittsburgh <span class="detail">Teaching Fellow, <span class="nw">2015–2017</span></span></div>
-          <div>University of Pittsburgh <span class="detail">Research Assistant, <span class="nw">2009–2017</span></span></div>          
+          <div>University of Pittsburgh <span class="detail">Research Assistant, <span class="nw">2009–2017</span></span></div>
         </div>
       </div>
       <div class="people-col">
@@ -256,7 +256,7 @@ h2 { font-size: 13px; letter-spacing: 0.09em; color: var(--ink); }
           <div>Introduction to Data Analysis and Programming <span class="detail">NCCU; Outstanding Teaching Award, 2021</span></div>
           <div>Mobile UX, Database Management <span class="detail">NSYSU; Outstanding Teaching Award, 2018</span></div>
           <div>Intelligent Robotic Systems, Web Programming <span class="detail">NSYSU; Outstanding Teaching Award, 2017</span></div>
-          <div>Human Factors in Systems <span class="detail">Pitt; 2015 and 2016</span></div>          
+          <div>Human Factors in Systems <span class="detail">Pitt; 2015 and 2016</span></div>
         </div>
       </div>
     </div>
@@ -352,8 +352,8 @@ h2 { font-size: 13px; letter-spacing: 0.09em; color: var(--ink); }
       <h2 id="now-h">News</h2>
       <!-- Shows up to 2 items. Add new news at the top; anything past the second is hidden. -->
       <ul class="now-news">
-        <li><span class="when"><span>Jan</span><span>2027</span></span><span>Two papers accepted at HICSS 2027, on the uncanny valley in <a href="#SHR_C17" data-paper="SHR_C17">quadruped robots</a> and <a href="#HAI_C14" data-paper="HAI_C14">AI companions for goal support</a>.</span></li>
-        <li><span class="when"><span>Dec</span><span>2026</span></span><span>Paper on <a href="#SHR_C16" data-paper="SHR_C16">persuasive humanoid robot recommendations</a> at IEEE-RAS Humanoids 2026.</span></li>
+        <li><span class="when"><span>Jan</span><span>2027</span></span><span>Two papers accepted at HICSS 2027, on the uncanny valley in <a href="#SHR_C18" data-paper="SHR_C18">quadruped robots</a> and <a href="#XRLT_C11" data-paper="XRLT_C11">AI companions for goal support</a>.</span></li>
+        <li><span class="when"><span>Dec</span><span>2026</span></span><span>Paper on <a href="#SHR_C17" data-paper="SHR_C17">persuasive humanoid robot recommendations</a> at IEEE-RAS Humanoids 2026.</span></li>
       </ul>
     </section>
     <div class="pubs-panel">
@@ -378,18 +378,18 @@ h2 { font-size: 13px; letter-spacing: 0.09em; color: var(--ink); }
 </footer>
 <script>
 /* Publication data comes from the CV (Dec. 2026). To add a paper, add one line to PUBS below:
-   id is the CV label (e.g. SHR_C18), and its prefix sets the theme. */
+   id is the CV label (e.g. SHR_C18); its prefix sets the theme. */
 
-const THEMES = [{"id": "SHR", "name": "Social and Healthcare Robots", "detail": "humanoid robots for older adults, healthcare, and persuasion", "var": "--t-hri"}, {"id": "MHMR", "name": "Multi-Human Multi-Robot Teaming and Supervisory Control", "detail": "operator attention and control of large robot teams", "var": "--t-control"}, {"id": "TXAI", "name": "Trustworthy and Explainable AI across Cultures", "detail": "trust, transparency, and how cultures perceive AI explanations", "var": "--t-trust"}, {"id": "HAI", "name": "Human-Centered AI for Health, Aging, and Sustainability", "detail": "AI for dementia care, learning, and environmental action", "var": "--t-ml"}];
+const THEMES = [{"id": "TXAI", "name": "Trustworthy and Explainable AI across Cultures", "detail": "how cultures evaluate AI explanations and trust AI-enabled public services", "var": "--t-trust"}, {"id": "XRLT", "name": "Extended Reality and Learning Technologies", "detail": "mixed reality for museums and cultural heritage, and immersive, game-based learning", "var": "--t-ml"}, {"id": "SHR", "name": "Social and Healthcare Robots", "detail": "disclosure, reliance, and trust with social robots at home, in care, and in libraries", "var": "--t-hri"}, {"id": "MHMR", "name": "Multi-Human Multi-Robot Teaming and Supervisory Control", "detail": "operator attention and control of large robot teams", "var": "--t-control"}];
 const PUBS = [
   {"id": "SHR_J3", "theme": "SHR", "type": "J", "year": 2025, "venue": "Expert Systems", "title": "Exploring the antecedents and consequences of privacy concerns: a comparison of humanoid robot to tablet", "authors": "Chien, S. Y., Lin, Y. L., Luo, J. T., & Chan, Y. C.", "link": null, "linkLabel": null, "note": null},
   {"id": "SHR_J2", "theme": "SHR", "type": "J", "year": 2024, "venue": "Information Systems Frontiers", "title": "The effects of intimacy and proactivity on trust in human-humanoid robot interaction", "authors": "Chien, S. Y., Lin, Y. L., & Chang, B. F.", "link": "https://doi.org/10.1007/s10796-022-10324-y", "linkLabel": "Paper", "note": null},
   {"id": "SHR_J1", "theme": "SHR", "type": "J", "year": 2023, "venue": "International Journal of Human–Computer Interaction", "title": "The impacts of social humanoid robot's nonverbal communication on perceived personality traits", "authors": "Chien, S. Y., Chen, C. L., & Chan, Y. C.", "link": null, "linkLabel": null, "note": null},
-  {"id": "SHR_C17", "theme": "SHR", "type": "C", "year": 2027, "venue": "HICSS '27", "title": "Have you seen this dog? An exploration into the uncanny valley effect in quadruped robots", "authors": "Chen, T. A., Huang, H. M., Wang, B. S., Tseng, H. A., Zheng, J. J., Chan, Y. C., & Chien, S. Y.", "link": null, "linkLabel": null, "note": "Forthcoming"},
-  {"id": "SHR_C16", "theme": "SHR", "type": "C", "year": 2026, "venue": "Humanoids '26", "title": "Persuasive humanoid robot recommendations through message framing, explanation transparency, and anthropomorphic interaction", "authors": "Zheng, J. J., Yang, Y. L., & Chien, S. Y.", "link": null, "linkLabel": null, "note": null},
-  {"id": "SHR_C15", "theme": "SHR", "type": "C", "year": 2026, "venue": "Persuasive '26", "title": "A self-efficacy-driven framework for cognitive training in mild cognitive impairment: game-based tasks and LLM-powered social robots", "authors": "Chen, Y. J., Chien, S. Y., & Hung, P.", "link": null, "linkLabel": null, "note": null},
-  {"id": "SHR_C14", "theme": "SHR", "type": "C", "year": 2026, "venue": "Persuasive '26", "title": "Beyond text: social robots in a multi-stage trust repair trial", "authors": "Chang, N. H., & Chien, S. Y.", "link": null, "linkLabel": null, "note": null},
-  {"id": "SHR_C13", "theme": "SHR", "type": "C", "year": 2026, "venue": "HICSS '26", "title": "A review of EEG and eye-tracking applications in human-robot interaction across domains", "authors": "Yang, Y. L., Li, C. M., Hsu, C. N., Liu, W. Y., Chen, A. A., Kuo, M. C., & Chien, S. Y.", "link": null, "linkLabel": null, "note": null},
+  {"id": "SHR_C18", "theme": "SHR", "type": "C", "year": 2027, "venue": "HICSS '27", "title": "Have you seen this dog? An exploration into the uncanny valley effect in quadruped robots", "authors": "Chen, T. A., Huang, H. M., Wang, B. S., Tseng, H. A., Zheng, J. J., Chan, Y. C., & Chien, S. Y.", "link": null, "linkLabel": null, "note": "Forthcoming"},
+  {"id": "SHR_C17", "theme": "SHR", "type": "C", "year": 2026, "venue": "Humanoids '26", "title": "Persuasive humanoid robot recommendations through message framing, explanation transparency, and anthropomorphic interaction", "authors": "Zheng, J. J., Yang, Y. L., & Chien, S. Y.", "link": null, "linkLabel": null, "note": null},
+  {"id": "SHR_C16", "theme": "SHR", "type": "C", "year": 2026, "venue": "Persuasive '26", "title": "A self-efficacy-driven framework for cognitive training in mild cognitive impairment: game-based tasks and LLM-powered social robots", "authors": "Chen, Y. J., Chien, S. Y., & Hung, P.", "link": null, "linkLabel": null, "note": null},
+  {"id": "SHR_C15", "theme": "SHR", "type": "C", "year": 2026, "venue": "Persuasive '26", "title": "Beyond text: social robots in a multi-stage trust repair trial", "authors": "Chang, N. H., & Chien, S. Y.", "link": null, "linkLabel": null, "note": null},
+  {"id": "SHR_C14", "theme": "SHR", "type": "C", "year": 2026, "venue": "HICSS '26", "title": "A review of EEG and eye-tracking applications in human-robot interaction across domains", "authors": "Yang, Y. L., Li, C. M., Hsu, C. N., Liu, W. Y., Chen, A. A., Kuo, M. C., & Chien, S. Y.", "link": null, "linkLabel": null, "note": null},
   {"id": "SHR_C12", "theme": "SHR", "type": "C", "year": 2024, "venue": "HRI '24 Companion", "title": "An exploration of multimodal communication for developing extrovert, ambivert, and introvert robot", "authors": "Lu, W. I., Chien, S. Y., & Chan, Y. C.", "link": null, "linkLabel": null, "note": null},
   {"id": "SHR_C11", "theme": "SHR", "type": "C", "year": 2024, "venue": "HRI '24 Companion", "title": "Human-robot interaction in e-commerce: the role of personality traits and chatbot mechanisms: a neuromarketing research", "authors": "Chang, Y. W., Chien, S. Y., Chan, Y. C., & Tsao, C. C.", "link": null, "linkLabel": null, "note": null},
   {"id": "SHR_C10", "theme": "SHR", "type": "C", "year": 2023, "venue": "HCII '23", "title": "Social robots for older adults in medical contexts", "authors": "Lu, W. I., Chen, Y. W., Shen, C. C., Tsai, P. H., Chu, Y. T., Hung, Y. H., Chien, S. Y., Lee, J., & Chao, S. F.", "link": null, "linkLabel": null, "note": null},
@@ -423,15 +423,15 @@ const PUBS = [
   {"id": "MHMR_C3", "theme": "MHMR", "type": "C", "year": 2010, "venue": "HFES '10", "title": "Teams for teams: performance in multi-human/multi-robot teams", "authors": "Lee, P., Wang, H., Chien, S. Y., Lewis, M., Scerri, P., Velagapudi, P., Sycara, K., & Kane, B.", "link": null, "linkLabel": null, "note": null},
   {"id": "MHMR_C2", "theme": "MHMR", "type": "C", "year": 2009, "venue": "SMC '09", "title": "Human teams for large scale multirobot control", "authors": "Wang, H., Chien, S. Y., Lewis, M., Velagapudi, P., Scerri, P., & Sycara, K.", "link": null, "linkLabel": null, "note": null},
   {"id": "MHMR_C1", "theme": "MHMR", "type": "C", "year": 2009, "venue": "HFES '09", "title": "Scaling effects for synchronous vs. asynchronous video in multi-robot search", "authors": "Wang, H., Lewis, M., Chien, S. Y., & Velagapudi, P.", "link": null, "linkLabel": null, "note": null},
-  {"id": "TXAI_J8", "theme": "TXAI", "type": "J", "year": 2025, "venue": "International Journal of Human–Computer Interaction", "title": "Comparative study of XAI perception between Eastern and Western cultures", "authors": "Chien, S. Y., Wang, Y. F., Cheng, K. T., & Chen, Y. C.", "link": null, "linkLabel": null, "note": null},
-  {"id": "TXAI_J7", "theme": "TXAI", "type": "J", "year": 2024, "venue": "Information Polity", "title": "Citizens' trust in AI-enabled government systems", "authors": "Wang, Y. F., Chen, Y. C., Chien, S. Y., & Wang, P. J.", "link": null, "linkLabel": null, "note": null},
-  {"id": "TXAI_J6", "theme": "TXAI", "type": "J", "year": 2024, "venue": "Information Systems Frontiers", "title": "Combating online malicious behavior: integrating machine learning and deep learning methods for harmful news and toxic comments", "authors": "Lin, S. Y., Chien, S. Y., Chen, Y. Z., & Chien, Y. H.", "link": null, "linkLabel": null, "note": null},
-  {"id": "TXAI_J5", "theme": "TXAI", "type": "J", "year": 2023, "venue": "Public Policy and Administration", "title": "Citizens' intention to follow recommendations from a government-supported AI-enabled system", "authors": "Wang, Y. F., Chen, Y. C., & Chien, S. Y.", "link": null, "linkLabel": null, "note": null},
-  {"id": "TXAI_J4", "theme": "TXAI", "type": "J", "year": 2022, "venue": "International Journal of Human–Computer Interaction", "title": "XFlag: explainable fake news detection model on social media", "authors": "Chien, S. Y., Yang, C. J., & Fang, Y.", "link": "https://www.tandfonline.com/doi/abs/10.1080/10447318.2022.2062113", "linkLabel": "Paper", "note": null},
+  {"id": "TXAI_J10", "theme": "TXAI", "type": "J", "year": 2025, "venue": "International Journal of Human–Computer Interaction", "title": "Comparative study of XAI perception between Eastern and Western cultures", "authors": "Chien, S. Y., Wang, Y. F., Cheng, K. T., & Chen, Y. C.", "link": null, "linkLabel": null, "note": null},
+  {"id": "TXAI_J9", "theme": "TXAI", "type": "J", "year": 2024, "venue": "Information Polity", "title": "Citizens' trust in AI-enabled government systems", "authors": "Wang, Y. F., Chen, Y. C., Chien, S. Y., & Wang, P. J.", "link": null, "linkLabel": null, "note": null},
+  {"id": "TXAI_J8", "theme": "TXAI", "type": "J", "year": 2024, "venue": "Information Systems Frontiers", "title": "Combating online malicious behavior: integrating machine learning and deep learning methods for harmful news and toxic comments", "authors": "Lin, S. Y., Chien, S. Y., Chen, Y. Z., & Chien, Y. H.", "link": null, "linkLabel": null, "note": null},
+  {"id": "TXAI_J7", "theme": "TXAI", "type": "J", "year": 2023, "venue": "Public Policy and Administration", "title": "Citizens' intention to follow recommendations from a government-supported AI-enabled system", "authors": "Wang, Y. F., Chen, Y. C., & Chien, S. Y.", "link": null, "linkLabel": null, "note": null},
+  {"id": "TXAI_J5", "theme": "TXAI", "type": "J", "year": 2022, "venue": "International Journal of Human–Computer Interaction", "title": "XFlag: explainable fake news detection model on social media", "authors": "Chien, S. Y., Yang, C. J., & Fang, Y.", "link": "https://www.tandfonline.com/doi/abs/10.1080/10447318.2022.2062113", "linkLabel": "Paper", "note": null},
   {"id": "TXAI_J3", "theme": "TXAI", "type": "J", "year": 2021, "venue": "Journal of Library and Information Studies", "title": "Cultural differences in the allocation of attention to information architecture components", "authors": "Jeng, W., Tang, G. M., Hu, H. M., & Chien, S. Y.", "link": null, "linkLabel": null, "note": null},
   {"id": "TXAI_J2", "theme": "TXAI", "type": "J", "year": 2019, "venue": "IEEE Transactions on Human-Machine Systems", "title": "Influence of culture, transparency, trust, and degree of automation on automation use", "authors": "Chien, S. Y., Lewis, M., Sycara, K., Liu, J. S., & Kumru, A.", "link": "https://www.ri.cmu.edu/?p=120810", "linkLabel": "Paper", "note": null},
   {"id": "TXAI_J1", "theme": "TXAI", "type": "J", "year": 2018, "venue": "ACM Transactions on Interactive Intelligent Systems", "title": "The effect of culture on trust in automation: reliability and workload", "authors": "Chien, S. Y., Lewis, M., Sycara, K., Liu, J. S., & Kumru, A.", "link": "https://ri.cmu.edu/?p=120812", "linkLabel": "Paper", "note": null},
-  {"id": "TXAI_C10", "theme": "TXAI", "type": "C", "year": 2026, "venue": "Persuasive '26", "title": "A dual-judge framework for evaluating reasoning-based AI social workers: emulating professional logic in persuasive systems", "authors": "Liu, Y. C., Chien, S. Y., & Chao, S. F.", "link": null, "linkLabel": null, "note": null},
+  {"id": "TXAI_C11", "theme": "TXAI", "type": "C", "year": 2026, "venue": "Persuasive '26", "title": "A dual-judge framework for evaluating reasoning-based AI social workers: emulating professional logic in persuasive systems", "authors": "Liu, Y. C., Chien, S. Y., & Chao, S. F.", "link": null, "linkLabel": null, "note": null},
   {"id": "TXAI_C9", "theme": "TXAI", "type": "C", "year": 2024, "venue": "ICHMS '24", "title": "Preliminary validation of explainable AI interfaces across heuristics and information transparency", "authors": "Sung, Y. H., Chien, S. Y., & Yu, F.", "link": null, "linkLabel": null, "note": null},
   {"id": "TXAI_C8", "theme": "TXAI", "type": "C", "year": 2022, "venue": "ICHMS '22", "title": "Fake reviews detection with hybrid features using time-sequential deep learning model", "authors": "Weng, Y. L., Chien, S. Y., & Lin, S. Y.", "link": null, "linkLabel": null, "note": null},
   {"id": "TXAI_C7", "theme": "TXAI", "type": "C", "year": 2020, "venue": "iConference '20", "title": "A cross-cultural study on information architecture: culture differences on attention allocation to web components", "authors": "Tang, G. M., Hu, H. M., Chien, S. Y., & Jeng, W.", "link": null, "linkLabel": null, "note": null},
@@ -441,25 +441,25 @@ const PUBS = [
   {"id": "TXAI_C3", "theme": "TXAI", "type": "C", "year": 2015, "venue": "HFES '15", "title": "Cross-country validation of a cultural scale in measuring trust in automation", "authors": "Chien, S. Y., Lewis, M., Hergeth, S., Semnani-Azad, Z., & Sycara, K.", "link": null, "linkLabel": null, "note": null},
   {"id": "TXAI_C2", "theme": "TXAI", "type": "C", "year": 2014, "venue": "HFES '14", "title": "An empirical model of cultural factors on trust in automation", "authors": "Chien, S. Y., Semnani-Azad, Z., Lewis, M., & Sycara, K.", "link": null, "linkLabel": null, "note": null},
   {"id": "TXAI_C1", "theme": "TXAI", "type": "C", "year": 2014, "venue": "HCII '14", "title": "Towards the development of an inter-cultural scale to measure trust in automation", "authors": "Chien, S. Y., Semnani-Azad, Z., Lewis, M., & Sycara, K.", "link": null, "linkLabel": null, "note": "Best paper award"},
-  {"id": "HAI_J5", "theme": "HAI", "type": "J", "year": 2025, "venue": "International Journal of Human–Computer Interaction", "title": "Constructing the quality attributes of online artificial intelligent customer service (AICS)", "authors": "Yeh, G. Y. H., Cheng, K. T., Chiu, C. M., Hsu, J. S. C., & Chien, S. Y.", "link": null, "linkLabel": null, "note": null},
-  {"id": "HAI_J4", "theme": "HAI", "type": "J", "year": 2022, "venue": "Education and Information Technologies", "title": "Coding Peekaboom: a gaming mechanism for harvesting programming concepts", "authors": "Lin, Y. L., Chien, S. Y., Su, W. C., & Hsiao, S.", "link": null, "linkLabel": null, "note": null},
-  {"id": "HAI_J3", "theme": "HAI", "type": "J", "year": 2022, "venue": "International Journal of Human-Computer Studies", "title": "Understanding predictive factors of dementia for older adults: a machine learning approach for modeling dementia influencers", "authors": "Chien, S. Y., Chao, S. F., Kang, Y., Hsu, C., Yu, M. H., & Ku, T. K.", "link": "https://www.sciencedirect.com/science/article/pii/S1071581922000611", "linkLabel": "Paper", "note": null},
-  {"id": "HAI_J2", "theme": "HAI", "type": "J", "year": 2021, "venue": "Electronics", "title": "Posting recommendations in healthcare Q&A forums", "authors": "Lin, Y. L., Chien, S. Y., & Chen, Y. U.", "link": null, "linkLabel": null, "note": null},
-  {"id": "HAI_J1", "theme": "HAI", "type": "J", "year": 2020, "venue": "Electronic Commerce Research and Applications", "title": "Enhancing computational thinking capability of preschool children by game-based tangible user interface", "authors": "Lin, S. Y., Chien, S. Y., Hsiao, C. L., Hsia, C. H., & Chao, K. M.", "link": null, "linkLabel": null, "note": null},
-  {"id": "HAI_C14", "theme": "HAI", "type": "C", "year": 2027, "venue": "HICSS '27", "title": "A pet for every goal: personalized generative Tamagotchi-style companions for self-directed goal support", "authors": "Sun, Q., Chien, S. Y., Chung, C. F., & Hsiao, S.", "link": null, "linkLabel": null, "note": "Forthcoming"},
-  {"id": "HAI_C13", "theme": "HAI", "type": "C", "year": 2026, "venue": "Human-Agent Interaction '26", "title": "PET: a personalized generative Tamagotchi-style companion for self-directed goal support", "authors": "Sun, Q., Hsiao, S., & Chien, S. Y.", "link": null, "linkLabel": null, "note": null},
-  {"id": "HAI_C12", "theme": "HAI", "type": "C", "year": 2026, "venue": "Hypertext '26", "title": "Beyond exploration: AI-facilitated information visualization structure for complex context exploration and decision-making in environmental sustainability", "authors": "Sun, Q., Hsiao, S., & Chien, S. Y.", "link": null, "linkLabel": null, "note": null},
-  {"id": "HAI_C11", "theme": "HAI", "type": "C", "year": 2026, "venue": "HCII '26", "title": "AI-infused technology support for environmental sustainability exploration and actions", "authors": "Sun, Q., Hsiao, S., & Chien, S. Y.", "link": null, "linkLabel": null, "note": null},
-  {"id": "HAI_C10", "theme": "HAI", "type": "C", "year": 2026, "venue": "Persuasive '26", "title": "Content-based modeling for collaboration of YouTuber", "authors": "Huang, Y. W., Chien, S. Y., & Yu, F.", "link": null, "linkLabel": null, "note": null},
-  {"id": "HAI_C9", "theme": "HAI", "type": "C", "year": 2026, "venue": "Persuasive '26", "title": "Investigating AI NPC-supported group experiences in mixed reality museums", "authors": "Wu, H. Y., Hsiao, S., & Chien, S. Y.", "link": null, "linkLabel": null, "note": null},
-  {"id": "HAI_C8", "theme": "HAI", "type": "C", "year": 2026, "venue": "IEEE SusTech '26", "title": "AI-infused educational technology for personalized environmental sustainability practices", "authors": "Sun, Q., Hsiao, S., & Chien, S. Y.", "link": null, "linkLabel": null, "note": null},
-  {"id": "HAI_C7", "theme": "HAI", "type": "C", "year": 2025, "venue": "HICSS '25", "title": "A review on shaping chatbot personalities via large language models", "authors": "Chang, T. C., Chen, Y. J., Hung, S., Chang, N. H., Ku, C. H., Lin, S. Y., & Chien, S. Y.", "link": null, "linkLabel": null, "note": null},
-  {"id": "HAI_C6", "theme": "HAI", "type": "C", "year": 2025, "venue": "HICSS '25", "title": "A systematic review of integrating mixed reality and artificial intelligence in museums: enhancing visitor experiences and innovating exhibit design", "authors": "Yu, T. C., Huang, M. X., Liu, Y. H., Wu, H. Y., Wang, B. S., Tsai, H. C., & Chien, S. Y.", "link": null, "linkLabel": null, "note": null},
-  {"id": "HAI_C5", "theme": "HAI", "type": "C", "year": 2024, "venue": "ICHMS '24", "title": "Psychosocial determinants of dementia progression: insights from advanced data analytics using the Taiwan Longitudinal Study in Aging", "authors": "Chow, H. L., Hsu, C., & Chien, S. Y.", "link": null, "linkLabel": null, "note": null},
-  {"id": "HAI_C4", "theme": "HAI", "type": "C", "year": 2023, "venue": "ICALT '23", "title": "Theory of planned behavior modeled educational technology for waste management learning", "authors": "Sun, Q., Chien, S. Y., & Hsiao, I. H.", "link": null, "linkLabel": null, "note": null},
-  {"id": "HAI_C3", "theme": "HAI", "type": "C", "year": 2023, "venue": "HCII '23", "title": "Immersive educational technology for waste management learning: a study of waste detection and feedback delivery in augmented reality", "authors": "Sun, Q., Hsiao, I. H., & Chien, S. Y.", "link": null, "linkLabel": null, "note": null},
-  {"id": "HAI_C2", "theme": "HAI", "type": "C", "year": 2023, "venue": "iLRN '23", "title": "Immersive Educational Recycling Assistant (ERA): learning waste sorting in augmented reality", "authors": "Sun, Q., Hsiao, I. H., & Chien, S. Y.", "link": null, "linkLabel": null, "note": null},
-  {"id": "HAI_C1", "theme": "HAI", "type": "C", "year": 2020, "venue": "HCII '20", "title": "Preschool safety education with digital media-based learning application: Kinder", "authors": "Sun, C. F., Chan, Y. C., Chien, S. Y., Lin, Y. L., & Hsiao, I. H.", "link": null, "linkLabel": null, "note": null}
+  {"id": "TXAI_J11", "theme": "TXAI", "type": "J", "year": 2025, "venue": "International Journal of Human–Computer Interaction", "title": "Constructing the quality attributes of online artificial intelligent customer service (AICS)", "authors": "Yeh, G. Y. H., Cheng, K. T., Chiu, C. M., Hsu, J. S. C., & Chien, S. Y.", "link": null, "linkLabel": null, "note": null},
+  {"id": "XRLT_J2", "theme": "XRLT", "type": "J", "year": 2022, "venue": "Education and Information Technologies", "title": "Coding Peekaboom: a gaming mechanism for harvesting programming concepts", "authors": "Lin, Y. L., Chien, S. Y., Su, W. C., & Hsiao, S.", "link": null, "linkLabel": null, "note": null},
+  {"id": "TXAI_J6", "theme": "TXAI", "type": "J", "year": 2022, "venue": "International Journal of Human-Computer Studies", "title": "Understanding predictive factors of dementia for older adults: a machine learning approach for modeling dementia influencers", "authors": "Chien, S. Y., Chao, S. F., Kang, Y., Hsu, C., Yu, M. H., & Ku, T. K.", "link": "https://www.sciencedirect.com/science/article/pii/S1071581922000611", "linkLabel": "Paper", "note": null},
+  {"id": "TXAI_J4", "theme": "TXAI", "type": "J", "year": 2021, "venue": "Electronics", "title": "Posting recommendations in healthcare Q&A forums", "authors": "Lin, Y. L., Chien, S. Y., & Chen, Y. U.", "link": null, "linkLabel": null, "note": null},
+  {"id": "XRLT_J1", "theme": "XRLT", "type": "J", "year": 2020, "venue": "Electronic Commerce Research and Applications", "title": "Enhancing computational thinking capability of preschool children by game-based tangible user interface", "authors": "Lin, S. Y., Chien, S. Y., Hsiao, C. L., Hsia, C. H., & Chao, K. M.", "link": null, "linkLabel": null, "note": null},
+  {"id": "XRLT_C11", "theme": "XRLT", "type": "C", "year": 2027, "venue": "HICSS '27", "title": "A pet for every goal: personalized generative Tamagotchi-style companions for self-directed goal support", "authors": "Sun, Q., Chien, S. Y., Chung, C. F., & Hsiao, S.", "link": null, "linkLabel": null, "note": "Forthcoming"},
+  {"id": "XRLT_C10", "theme": "XRLT", "type": "C", "year": 2026, "venue": "Human-Agent Interaction '26", "title": "PET: a personalized generative Tamagotchi-style companion for self-directed goal support", "authors": "Sun, Q., Hsiao, S., & Chien, S. Y.", "link": null, "linkLabel": null, "note": null},
+  {"id": "XRLT_C9", "theme": "XRLT", "type": "C", "year": 2026, "venue": "Hypertext '26", "title": "Beyond exploration: AI-facilitated information visualization structure for complex context exploration and decision-making in environmental sustainability", "authors": "Sun, Q., Hsiao, S., & Chien, S. Y.", "link": null, "linkLabel": null, "note": null},
+  {"id": "XRLT_C8", "theme": "XRLT", "type": "C", "year": 2026, "venue": "HCII '26", "title": "AI-infused technology support for environmental sustainability exploration and actions", "authors": "Sun, Q., Hsiao, S., & Chien, S. Y.", "link": null, "linkLabel": null, "note": null},
+  {"id": "TXAI_C12", "theme": "TXAI", "type": "C", "year": 2026, "venue": "Persuasive '26", "title": "Content-based modeling for collaboration of YouTuber", "authors": "Huang, Y. W., Chien, S. Y., & Yu, F.", "link": null, "linkLabel": null, "note": null},
+  {"id": "XRLT_C7", "theme": "XRLT", "type": "C", "year": 2026, "venue": "Persuasive '26", "title": "Investigating AI NPC-supported group experiences in mixed reality museums", "authors": "Wu, H. Y., Hsiao, S., & Chien, S. Y.", "link": null, "linkLabel": null, "note": null},
+  {"id": "XRLT_C6", "theme": "XRLT", "type": "C", "year": 2026, "venue": "IEEE SusTech '26", "title": "AI-infused educational technology for personalized environmental sustainability practices", "authors": "Sun, Q., Hsiao, S., & Chien, S. Y.", "link": null, "linkLabel": null, "note": null},
+  {"id": "SHR_C13", "theme": "SHR", "type": "C", "year": 2025, "venue": "HICSS '25", "title": "A review on shaping chatbot personalities via large language models", "authors": "Chang, T. C., Chen, Y. J., Hung, S., Chang, N. H., Ku, C. H., Lin, S. Y., & Chien, S. Y.", "link": null, "linkLabel": null, "note": null},
+  {"id": "XRLT_C5", "theme": "XRLT", "type": "C", "year": 2025, "venue": "HICSS '25", "title": "A systematic review of integrating mixed reality and artificial intelligence in museums: enhancing visitor experiences and innovating exhibit design", "authors": "Yu, T. C., Huang, M. X., Liu, Y. H., Wu, H. Y., Wang, B. S., Tsai, H. C., & Chien, S. Y.", "link": null, "linkLabel": null, "note": null},
+  {"id": "TXAI_C10", "theme": "TXAI", "type": "C", "year": 2024, "venue": "ICHMS '24", "title": "Psychosocial determinants of dementia progression: insights from advanced data analytics using the Taiwan Longitudinal Study in Aging", "authors": "Chow, H. L., Hsu, C., & Chien, S. Y.", "link": null, "linkLabel": null, "note": null},
+  {"id": "XRLT_C4", "theme": "XRLT", "type": "C", "year": 2023, "venue": "ICALT '23", "title": "Theory of planned behavior modeled educational technology for waste management learning", "authors": "Sun, Q., Chien, S. Y., & Hsiao, I. H.", "link": null, "linkLabel": null, "note": null},
+  {"id": "XRLT_C3", "theme": "XRLT", "type": "C", "year": 2023, "venue": "HCII '23", "title": "Immersive educational technology for waste management learning: a study of waste detection and feedback delivery in augmented reality", "authors": "Sun, Q., Hsiao, I. H., & Chien, S. Y.", "link": null, "linkLabel": null, "note": null},
+  {"id": "XRLT_C2", "theme": "XRLT", "type": "C", "year": 2023, "venue": "iLRN '23", "title": "Immersive Educational Recycling Assistant (ERA): learning waste sorting in augmented reality", "authors": "Sun, Q., Hsiao, I. H., & Chien, S. Y.", "link": null, "linkLabel": null, "note": null},
+  {"id": "XRLT_C1", "theme": "XRLT", "type": "C", "year": 2020, "venue": "HCII '20", "title": "Preschool safety education with digital media-based learning application: Kinder", "authors": "Sun, C. F., Chan, Y. C., Chien, S. Y., Lin, Y. L., & Hsiao, I. H.", "link": null, "linkLabel": null, "note": null}
 ];
 const RECENT_FROM = 2024;
 const TH = Object.fromEntries(THEMES.map(t => [t.id, t]));
@@ -494,7 +494,7 @@ const noteEl = document.getElementById('filter-note');
 const themeEl = document.getElementById('theme-list');
 let active = null;
 
-themeEl.innerHTML = THEMES.map(t => {
+const themeRow = t => {
   const n = themeCount(t.id);
   return `<button class="theme" type="button" data-theme="${t.id}" aria-pressed="false" style="--c:var(${t.var})">
     <span class="dot"></span>
@@ -502,7 +502,8 @@ themeEl.innerHTML = THEMES.map(t => {
     ${spark(t.id)}
     <span class="t-count">${n} papers</span>
   </button>`;
-}).join('');
+};
+themeEl.innerHTML = THEMES.map(themeRow).join('');
 
 function rowHTML(p) {
   const t = TH[p.theme];
@@ -514,7 +515,10 @@ const order = (a, b) => b.year - a.year || (a.type === b.type ? 0 : a.type === '
 function setTheme(id) {
   active = id;
   themeEl.classList.toggle('filtered', !!id);
-  themeEl.querySelectorAll('.theme').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.theme === id)));
+  themeEl.querySelectorAll('.theme').forEach(b => {
+    b.setAttribute('aria-pressed', String(b.dataset.theme === id));
+    b.classList.toggle('in-view', b.dataset.theme === id);
+  });
   const items = PUBS.filter(p => id ? p.theme === id : p.year >= RECENT_FROM).sort(order);
   if (id) {
     const t = TH[id], j = items.filter(p => p.type === 'J').length;
