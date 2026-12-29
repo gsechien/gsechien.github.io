@@ -1,10 +1,11 @@
 #!/usr/bin/env python3
 """Fetch Google Scholar metrics for one profile and save them to scholar.json.
 
-Runs weekly from .github/workflows/update-scholar.yml. Uses SerpApi when a
-SERPAPI_KEY secret is set (reliable); otherwise reads the public Scholar page
-directly (Google sometimes blocks this). On any failure, scholar.json is left
-unchanged, so the website keeps showing the last good numbers.
+Runs daily from .github/workflows/update-scholar.yml. Tries SerpApi first when a
+SERPAPI_KEY secret is set (reliable), then the public Scholar page directly (Google
+often blocks requests from GitHub's servers). If every source fails, scholar.json is
+left unchanged, so the website keeps the last good numbers, and the run is marked as
+failed so GitHub notifies you.
 """
 import datetime
 import json
@@ -60,15 +61,23 @@ def parse_scholar_html(html):
 
 def main():
     key = os.environ.get("SERPAPI_KEY", "").strip()
-    try:
-        metrics = from_serpapi(key) if key else from_scholar_page()
-    except Exception as err:  # keep the last good file and flag the run in the Actions log
-        print(f"::warning::Could not update Google Scholar metrics: {err}")
-        return 0
-    for name in ("citations", "h_index", "i10_index"):
-        if name not in metrics:
-            print(f"::warning::Missing {name} in the response; leaving {OUT_FILE} unchanged.")
-            return 0
+    sources = ([("SerpApi", lambda: from_serpapi(key))] if key else []) + [("Scholar page", from_scholar_page)]
+    if not key:
+        print("::warning::No SERPAPI_KEY secret found; trying the Scholar page directly, which Google often blocks.")
+    metrics, errors = None, []
+    for label, fetch in sources:
+        try:
+            metrics = fetch()
+            if all(name in metrics for name in ("citations", "h_index", "i10_index")):
+                print(f"Fetched metrics via {label}.")
+                break
+            errors.append(f"{label}: incomplete response")
+            metrics = None
+        except Exception as err:
+            errors.append(f"{label}: {err}")
+    if metrics is None:  # keep the last good file and fail the run so GitHub sends a notification
+        print(f"::error::Could not update Google Scholar metrics ({'; '.join(errors)}). {OUT_FILE} left unchanged.")
+        return 1
     record = {"source": "Google Scholar", "profile": PROFILE_URL,
               "updated": datetime.date.today().isoformat(), **metrics}
     with open(OUT_FILE, "w") as f:
