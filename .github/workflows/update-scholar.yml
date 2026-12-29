@@ -2,20 +2,25 @@ name: Update Google Scholar metrics
 
 on:
   schedule:
-    - cron: "0 3 * * 1"   # every Monday, 03:00 UTC (11:00 Taipei)
+    - cron: "17 3 * * *"  # every day, 03:17 UTC (11:17 Taipei); off the hour to avoid GitHub's busiest minutes
   workflow_dispatch:       # adds a "Run workflow" button in the Actions tab
 
 permissions:
   contents: write
   pages: write
 
+concurrency:
+  group: update-scholar
+  cancel-in-progress: false
+
 jobs:
   update:
     runs-on: ubuntu-latest
+    timeout-minutes: 10
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v5
 
-      - uses: actions/setup-python@v5
+      - uses: actions/setup-python@v6
         with:
           python-version: "3.12"
 
