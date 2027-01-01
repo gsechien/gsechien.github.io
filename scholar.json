@@ -1,20 +1,20 @@
 {
   "source": "Google Scholar",
   "profile": "https://scholar.google.com/citations?user=eeRyk9UAAAAJ&hl=en",
-  "updated": "2026-12-31",
+  "updated": "2027-01-01",
   "citations": {
-    "all": 1751,
-    "since": 1253,
-    "since_year": 2021
+    "all": 1755,
+    "since": 1143,
+    "since_year": 2022
   },
   "h_index": {
     "all": 22,
-    "since": 17,
-    "since_year": 2021
+    "since": 16,
+    "since_year": 2022
   },
   "i10_index": {
     "all": 34,
-    "since": 29,
-    "since_year": 2021
+    "since": 28,
+    "since_year": 2022
   }
 }
